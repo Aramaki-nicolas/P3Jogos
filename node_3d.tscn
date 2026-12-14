@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bg3m87cufso5y"]
+
+[ext_resource type="PackedScene" uid="uid://bseoraqtkvwjf" path="res://player.tscn" id="1_a202f"]
+[ext_resource type="Script" uid="uid://revn116angxq" path="res://floor.gd" id="1_noarx"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_qhug1"]
+
+[sub_resource type="Gradient" id="Gradient_a202f"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i3pqv"]
+gradient = SubResource("Gradient_a202f")
+width = 1000
+height = 1000
+
+[node name="Node3D" type="Node3D" unique_id=137277544]
+
+[node name="Area3D" type="StaticBody3D" parent="." unique_id=714162648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21980166, 0)
+script = ExtResource("1_noarx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=945685728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010473281, 0.14883411, 0.09954023)
+shape = SubResource("WorldBoundaryShape3D_qhug1")
+
+[node name="Sprite3D" type="Sprite3D" parent="Area3D" unique_id=74118590]
+transform = Transform3D(0.99999267, 0.0038356201, 8.0776175e-05, 0, 0.021054814, -0.99977833, -0.0038364707, 0.999771, 0.021054659, 0.08680157, -0.5181937, 0.3333904)
+texture = SubResource("GradientTexture2D_i3pqv")
+
+[node name="Player" parent="." unique_id=1887072250 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37469852, 0)

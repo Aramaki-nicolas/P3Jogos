@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ck5eu7k2j4w60"]
+
+[ext_resource type="Texture2D" uid="uid://bgvhheh00rs5t" path="res://sprites/player/Player.png" id="1_wtcfe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(16, 0, 63, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(79, 0, 63, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(142, 0, 63, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q6r6c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0e48y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epypp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hol4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=2125227997]
+position = Vector2(64, 2)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=412561715]
+offset_left = -112.0
+offset_top = -59.0
+offset_right = -12.0
+offset_bottom = 41.0
+border_width = 5.0
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851390788]
+texture_filter = 1
+position = Vector2(-60, -13)
+sprite_frames = SubResource("SpriteFrames_q6r6c")
+frame_progress = 0.30340192
