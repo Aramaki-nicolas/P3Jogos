@@ -28,6 +28,10 @@ var can_dash := true
 var trail_timer := 0.0
 
 func _ready() -> void:
+	const HUD_PATH := "res://direction_hud.gd"
+	if ResourceLoader.exists(HUD_PATH):
+		$HUD/Directions.set_script(load(HUD_PATH))
+		$HUD/Directions.set_process(true)
 	platform_on_leave = PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY
 	print("Filhos: ", get_children())
 	sprite.play("idle")
