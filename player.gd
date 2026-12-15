@@ -1,6 +1,7 @@
 extends CharacterBody3D
 @onready var camera = $Camera3D 
 @onready var sprite: AnimatedSprite3D = $Sprite
+@onready var colisao: CollisionShape3D = $Colisao
 var flip_speed : float = 15.0
 var face_right : bool = true
 var face_up : bool = false
@@ -8,6 +9,7 @@ var face_right_toggle: bool = false
 var normal_cam_transform : Transform3D
 var top_cam_transform : Transform3D
 var gravity : float = 2.0
+var gravity_top : float = 2.0
 const JUMP_VELOCITY := -50.0
 var jumping: bool = false
 func _ready() -> void:
@@ -17,10 +19,10 @@ func _ready() -> void:
 	sprite.play("idle")
 	normal_cam_transform = camera.transform
 	
-	# posição de cima: 10 unidades acima, olhando pra baixo
+	# posição de cima: 5 unidades acima, olhando pra baixo
 	top_cam_transform = Transform3D(
 		Basis.from_euler(Vector3(deg_to_rad(-90), 0, 0)),
-		Vector3(0, 10, 0)
+		Vector3(0, 5, -3)
 	)
 func _physics_process(delta):
 	# more than 2 directions
@@ -72,7 +74,7 @@ func _physics_process(delta):
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			jumping = true
 			velocity.z += JUMP_VELOCITY
-		velocity.z +=gravity
+		velocity.z +=gravity_top
 		sprite.flip_h = face_right
 	sprite.play(new_animation + new_suffix)
 	
@@ -85,7 +87,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func toggle_camera() -> void:
 	View.top_view = not View.top_view
-	
 	var cam_target : Transform3D = top_cam_transform if View.top_view else normal_cam_transform
 	var sprite_tilt : float = -90.0 if View.top_view else 0.0
 	
@@ -95,7 +96,7 @@ func toggle_camera() -> void:
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(camera, "transform", cam_target, 0.5)
 	tween.tween_property(sprite, "rotation_degrees:x", sprite_tilt, 0.5)
-
+	tween.tween_property(colisao, "rotation_degrees:x", sprite_tilt, 0.5)
 
 func _on_collision_shape_3d_child_entered_tree(node: Node) -> void:
 	node.jumping=false

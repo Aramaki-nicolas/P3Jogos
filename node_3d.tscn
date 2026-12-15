@@ -281,7 +281,7 @@ texture = ExtResource("3_r3fl7")
 sources/0 = SubResource("TileSetAtlasSource_tjhvj")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
-size = Vector3(9.247803, 1, 1)
+size = Vector3(13.092285, 1, 1.0209961)
 
 [node name="Node3D" type="Node3D" unique_id=137277544]
 
@@ -296,6 +296,7 @@ shape = SubResource("WorldBoundaryShape3D_qhug1")
 
 [node name="Sprite3D" type="Sprite3D" parent="Area3D" unique_id=74118590]
 transform = Transform3D(0.99999267, 0.0038356201, 8.0776175e-05, 0, 0.021054814, -0.99977833, -0.0038364707, 0.999771, 0.021054659, 0.08680157, -0.5181937, 0.3333904)
+visible = false
 texture = SubResource("GradientTexture2D_i3pqv")
 
 [node name="Sprite3D2" type="Sprite3D" parent="Area3D" unique_id=1033332375]
@@ -312,8 +313,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3806984, -0.24463439, -0.03
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1301025100]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=356578243]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2969849, -0.50357985, 5.5848966)
+[node name="cantoInferior" type="CollisionShape3D" parent="StaticBody3D" unique_id=356578243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7988403, 0.26623178, 5.8539953)
+shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="cantoSuperior" type="CollisionShape3D" parent="StaticBody3D" unique_id=773823857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7988403, 0.19658613, -5.171023)
+shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="cantoLateralEsquerdo" type="CollisionShape3D" parent="StaticBody3D" unique_id=824280604]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.41784, -0.50357985, 0.093075275)
+shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="cantoLateralDireito" type="CollisionShape3D" parent="StaticBody3D" unique_id=304689290]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5874033, -0.50357985, 0.093075275)
 shape = SubResource("BoxShape3D_r3fl7")
 
 [node name="view" type="Node3D" parent="." unique_id=1612198352]
