@@ -1,17 +1,19 @@
 extends CharacterBody3D
 @onready var camera = $Camera3D 
-@onready var sprite = $Sprite
+@onready var sprite: AnimatedSprite3D = $Sprite
 var flip_speed : float = 15.0
 var face_right : bool = true
 var face_up : bool = false
 var face_right_toggle: bool = false
-var top_view : bool = false
 var normal_cam_transform : Transform3D
 var top_cam_transform : Transform3D
-var gravity : float = 5.0
-
-
+var gravity : float = 2.0
+const JUMP_VELOCITY := -50.0
+var jumping: bool = false
 func _ready() -> void:
+	print("Filhos: ", get_children())
+	sprite.play("idle")
+	normal_cam_transform = camera.transform
 	sprite.play("idle")
 	normal_cam_transform = camera.transform
 	
@@ -30,7 +32,9 @@ func _physics_process(delta):
 	
 	velocity.y -= gravity
 	velocity.x = input_dir.x * speed
-	velocity.z = input_dir.y * speed
+	if jumping:
+		velocity.z+=gravity
+
 	var new_animation : String = "idle"
 	var new_suffix : String = ""
 	
@@ -38,6 +42,8 @@ func _physics_process(delta):
 		face_right = true
 	elif input_dir.x < 0.0:
 		face_right = false
+	
+	
 	
 	if abs(input_dir.x) > abs(input_dir.y):
 		face_up = false
@@ -55,17 +61,19 @@ func _physics_process(delta):
 	
 	if face_up:
 		new_suffix = "_up"
-	if not top_view:
+	if not View.top_view:
+		velocity.z = input_dir.y * speed
+		jumping= false
 		if face_right:
 			sprite.rotation_degrees.y = move_toward(sprite.rotation_degrees.y, 180.0, flip_speed)
 		else:
 			sprite.rotation_degrees.y = move_toward(sprite.rotation_degrees.y, 0.0, flip_speed)
 	else:
-		if face_right_toggle:
-			sprite.rotation_degrees.z = move_toward(sprite.rotation_degrees.z, 180.0, flip_speed)
-		else:
-			sprite.rotation_degrees.z = move_toward(sprite.rotation_degrees.z, 0.0, flip_speed)
-	
+		if Input.is_action_just_pressed("jump") and is_on_floor():
+			jumping = true
+			velocity.z += JUMP_VELOCITY
+		velocity.z +=gravity
+		sprite.flip_h = face_right
 	sprite.play(new_animation + new_suffix)
 	
 	move_and_slide()
@@ -76,10 +84,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func toggle_camera() -> void:
-	top_view = not top_view
+	View.top_view = not View.top_view
 	
-	var cam_target : Transform3D = top_cam_transform if top_view else normal_cam_transform
-	var sprite_tilt : float = -90.0 if top_view else 0.0
+	var cam_target : Transform3D = top_cam_transform if View.top_view else normal_cam_transform
+	var sprite_tilt : float = -90.0 if View.top_view else 0.0
 	
 	var tween = create_tween()
 	tween.set_parallel(true)
@@ -87,3 +95,7 @@ func toggle_camera() -> void:
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(camera, "transform", cam_target, 0.5)
 	tween.tween_property(sprite, "rotation_degrees:x", sprite_tilt, 0.5)
+
+
+func _on_collision_shape_3d_child_entered_tree(node: Node) -> void:
+	node.jumping=false

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dm2blmr3xtjmq"]
+
+[ext_resource type="Script" uid="uid://01kgv2qtm8ta" path="res://box.gd" id="1_g2tbl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oyhfb"]
+rough = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyhfb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g2tbl"]
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=2049507066]
+collision_layer = 2
+collision_mask = 3
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_oyhfb")
+gravity_scale = 8.59
+lock_rotation = true
+script = ExtResource("1_g2tbl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127515339]
+shape = SubResource("BoxShape3D_oyhfb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=996681612]
+mesh = SubResource("BoxMesh_g2tbl")
