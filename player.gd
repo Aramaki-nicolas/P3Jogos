@@ -8,9 +8,9 @@ var face_up : bool = false
 var face_right_toggle: bool = false
 var normal_cam_transform : Transform3D
 var top_cam_transform : Transform3D
-var gravity : float = 2.0
-var gravity_top : float = 1.0
 const JUMP_VELOCITY := -20.0
+@export_range(0.0, 0.3, 0.01) var coyote_time := 0.10
+var coyote_remaining := 0.0
 var jumping: bool = false
 
 const DASH_SPEED := 15.0
@@ -28,6 +28,7 @@ var can_dash := true
 var trail_timer := 0.0
 
 func _ready() -> void:
+	platform_on_leave = PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY
 	print("Filhos: ", get_children())
 	sprite.play("idle")
 	normal_cam_transform = camera.transform
@@ -54,11 +55,20 @@ func _physics_process(delta):
 		velocity.x = input_dir.x * speed
 		if View.top_view:
 			velocity.y = 0.0
-			velocity.z += gravity_top
-			if Input.is_action_just_pressed("jump") and is_on_floor():
-				velocity.z += JUMP_VELOCITY
+			var on_floor_now := _has_jump_support()
+			if Input.is_action_just_pressed("jump") and (on_floor_now or coyote_remaining > 0.0):
+				velocity.z = JUMP_VELOCITY + View.gravity_step().z
+				coyote_remaining = 0.0
+			elif not on_floor_now and coyote_remaining > 0.0:
+				# Mantém a altura por alguns instantes ao sair da borda.
+				velocity.z = 0.0
+				coyote_remaining = move_toward(coyote_remaining, 0.0, delta)
+				if is_zero_approx(coyote_remaining):
+					coyote_remaining = 0.0
+			else:
+				velocity += View.gravity_step()
 		else:
-			velocity.y -= gravity
+			velocity += View.gravity_step()
 			velocity.z = input_dir.y * speed
 
 	var new_animation : String = "idle"
@@ -106,12 +116,20 @@ func _physics_process(delta):
 			dash_remaining = 0.0
 	
 	move_and_slide()
+	var supported := _has_jump_support()
+	if View.top_view and supported:
+		coyote_remaining = coyote_time
 	if dash_remaining <= 0.0:
 		if dashing:
 			velocity = Vector3.ZERO
-		if is_on_floor() and not can_dash:
+		if supported and not can_dash:
 			can_dash = true
-	jumping = View.top_view and not is_on_floor()
+	jumping = View.top_view and not supported
+
+
+func _has_jump_support() -> bool:
+	# A caixa pode manter contato por um quadro mesmo após o início do salto.
+	return is_on_floor() and velocity.dot(up_direction) <= 0.0 and up_direction.dot(get_floor_normal()) > 0.0
 
 
 func _dash_logic(direction: Vector2) -> void:
@@ -125,6 +143,7 @@ func _dash_logic(direction: Vector2) -> void:
 
 
 func _start_dash(direction: Vector2) -> void:
+	coyote_remaining = 0.0
 	dash_direction = direction
 	if dash_direction.is_zero_approx():
 		dash_direction = Vector2.RIGHT if face_right else Vector2.LEFT
@@ -155,6 +174,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func toggle_camera() -> void:
+	coyote_remaining = 0.0
 	dash_remaining = 0.0
 	if not View.top_view:
 		velocity.z = 0.0

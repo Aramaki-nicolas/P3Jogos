@@ -280,6 +280,9 @@ texture = ExtResource("3_r3fl7")
 [sub_resource type="TileSet" id="TileSet_5t1pj"]
 sources/0 = SubResource("TileSetAtlasSource_tjhvj")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+albedo_color = Color(0.921875, 0, 0.040916063, 1)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
 size = Vector3(13.092285, 1, 1.0209961)
 
@@ -302,16 +305,23 @@ texture = SubResource("GradientTexture2D_i3pqv")
 tile_set = SubResource("TileSet_5t1pj")
 format = 2
 
-[node name="Caixa1" parent="." unique_id=2049507066 instance=ExtResource("4_jka67")]
+[node name="CaixaPreta1" parent="." unique_id=2049507066 instance=ExtResource("4_jka67")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8442698, -0.23663199, -2.0032806)
 
-[node name="Caixa2" parent="." unique_id=828822944 instance=ExtResource("4_jka67")]
+[node name="CaixaVermelha1" parent="." unique_id=484898687 instance=ExtResource("4_jka67")]
+use_player_gravity = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1088929, -0.23663199, -2.0032806)
+
+[node name="MeshInstance3D" parent="CaixaVermelha1" index="1" unique_id=996681612]
+material_override = SubResource("StandardMaterial3D_i5arm")
+
+[node name="CaixaPreta2" parent="." unique_id=828822944 instance=ExtResource("4_jka67")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9481018, -0.24463439, 2.0191598)
 
-[node name="Caixa3" parent="." unique_id=1519073901 instance=ExtResource("4_jka67")]
+[node name="CaixaPreta3" parent="." unique_id=1519073901 instance=ExtResource("4_jka67")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3806984, -0.24463439, 1.8380938)
 
-[node name="Caixa4" parent="." unique_id=160531458 instance=ExtResource("4_jka67")]
+[node name="CaixaPreta4" parent="." unique_id=160531458 instance=ExtResource("4_jka67")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3806984, -0.24463439, -2.336996)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1301025100]
@@ -336,3 +346,5 @@ shape = SubResource("BoxShape3D_r3fl7")
 script = ExtResource("5_jka67")
 
 [node name="player" parent="." unique_id=1887072250 instance=ExtResource("1_a202f")]
+
+[editable path="CaixaVermelha1"]
