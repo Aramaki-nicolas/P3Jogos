@@ -309,8 +309,8 @@ format = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8442698, -0.23663199, -2.0032806)
 
 [node name="CaixaVermelha1" parent="." unique_id=484898687 instance=ExtResource("4_jka67")]
-use_player_gravity = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1088929, -0.23663199, -2.0032806)
+use_player_gravity = true
 
 [node name="MeshInstance3D" parent="CaixaVermelha1" index="1" unique_id=996681612]
 material_override = SubResource("StandardMaterial3D_i5arm")

@@ -8,6 +8,9 @@ var face_up : bool = false
 var face_right_toggle: bool = false
 var normal_cam_transform : Transform3D
 var top_cam_transform : Transform3D
+var camera_floor_z := 0.0
+var camera_pose: Transform3D
+var camera_transition: Tween
 const JUMP_VELOCITY := -20.0
 @export_range(0.0, 0.3, 0.01) var coyote_time := 0.10
 var coyote_remaining := 0.0
@@ -36,8 +39,7 @@ func _ready() -> void:
 	print("Filhos: ", get_children())
 	sprite.play("idle")
 	normal_cam_transform = camera.transform
-	sprite.play("idle")
-	normal_cam_transform = camera.transform
+	camera_pose = normal_cam_transform
 	
 	# posição de cima: 5 unidades acima, olhando pra baixo
 	top_cam_transform = Transform3D(
@@ -121,6 +123,12 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	var supported := _has_jump_support()
+	if View.top_view:
+		if supported:
+			camera_floor_z = lerpf(camera_floor_z, global_position.z, 1.0 - exp(-8.0 * delta))
+		elif global_position.z > camera_floor_z:
+			camera_floor_z = global_position.z
+		_apply_camera_pose(camera_pose)
 	if View.top_view and supported:
 		coyote_remaining = coyote_time
 	if dash_remaining <= 0.0:
@@ -177,6 +185,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_camera()
 
 
+func _apply_camera_pose(pose: Transform3D) -> void:
+	camera_pose = pose
+	camera.transform = pose
+	if View.top_view:
+		camera.global_position.z = camera_floor_z + pose.origin.z
+
+
 func toggle_camera() -> void:
 	coyote_remaining = 0.0
 	dash_remaining = 0.0
@@ -185,6 +200,7 @@ func toggle_camera() -> void:
 	View.top_view = not View.top_view
 	print("Toggle camera: ", View.top_view)
 	if View.top_view:
+		camera_floor_z = global_position.z
 		set_collision_mask_value(2, true)
 		sprite.rotation_degrees.y = 0.0
 	else:
@@ -195,11 +211,14 @@ func toggle_camera() -> void:
 	var cam_target : Transform3D = top_cam_transform if View.top_view else normal_cam_transform
 	var sprite_tilt : float = -90.0 if View.top_view else 0.0
 	
-	var tween = create_tween()
+	if camera_transition:
+		camera_transition.kill()
+	camera_transition = create_tween()
+	var tween := camera_transition
 	tween.set_parallel(true)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(camera, "transform", cam_target, 0.5)
+	tween.tween_method(_apply_camera_pose, camera.transform, cam_target, 0.5)
 	tween.tween_property(sprite, "rotation_degrees:x", sprite_tilt, 0.5)
 	tween.tween_property(colisao, "rotation_degrees:x", sprite_tilt, 0.5)
 
