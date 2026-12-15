@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bseoraqtkvwjf"]
 
 [ext_resource type="Script" uid="uid://de3ojyu0cc38k" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" path="res://direction_hud.gd" id="3_hud"]
 [ext_resource type="Texture2D" uid="uid://bgvhheh00rs5t" path="res://sprites/player/Player.png" id="2_i3pqv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
@@ -83,6 +84,7 @@ height = 0.9362793
 script = ExtResource("1_onrkg")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=748469119]
+render_priority = 2
 sprite_frames = SubResource("SpriteFrames_sweqy")
 animation = &"run_up"
 
@@ -91,3 +93,16 @@ shape = SubResource("CapsuleShape3D_noarx")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=786466780]
 transform = Transform3D(1, 0, 0, 0, 0.90087616, 0.43407616, 0, -0.43407616, 0.90087616, 0, 1.3038774, 1.8902005)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Directions" type="Control" parent="HUD"]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -110.0
+offset_right = 156.0
+offset_bottom = -24.0
+mouse_filter = 2
+script = ExtResource("3_hud")
