@@ -5,11 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://wx0isfm08rd3" path="res://sprites/Texture/TX Tileset Grass.png" id="3_r3fl7"]
 [ext_resource type="PackedScene" uid="uid://dm2blmr3xtjmq" path="res://box.tscn" id="4_jka67"]
 [ext_resource type="Script" uid="uid://cdjtywjihjokr" path="res://view.gd" id="5_jka67"]
+[ext_resource type="PackedScene" uid="uid://db080ssbvbfb8" path="res://box_drag.tscn" id="6_green"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oyhfb"]
 rough = true
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_qhug1"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5arm"]
+size = Vector3(10.434433, 1, 10.31566)
 
 [sub_resource type="Gradient" id="Gradient_a202f"]
 
@@ -294,10 +296,36 @@ physics_material_override = SubResource("PhysicsMaterial_oyhfb")
 script = ExtResource("1_noarx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=945685728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010473281, 0.14883411, 0.09954023)
-shape = SubResource("WorldBoundaryShape3D_qhug1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_i5arm")
 
 [node name="Sprite3D" type="Sprite3D" parent="Area3D" unique_id=74118590]
+transform = Transform3D(0.99999267, 0.0038356201, 8.0776175e-05, 0, 0.021054814, -0.99977833, -0.0038364707, 0.999771, 0.021054659, 0.08680157, -0.5181937, 0.3333904)
+texture = SubResource("GradientTexture2D_i3pqv")
+
+[node name="Area3D2" type="StaticBody3D" parent="." unique_id=560488343]
+transform = Transform3D(0.3404199, 0, 0, 0, 1, 0, 0, 0, 1, 6.660286, -0.21980166, 0)
+physics_material_override = SubResource("PhysicsMaterial_oyhfb")
+script = ExtResource("1_noarx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=895847536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_i5arm")
+
+[node name="Sprite3D" type="Sprite3D" parent="Area3D2" unique_id=1123169507]
+transform = Transform3D(0.99999267, 0.0038356201, 8.0776175e-05, 0, 0.021054814, -0.99977833, -0.0038364707, 0.999771, 0.021054659, 0.08680157, -0.5181937, 0.3333904)
+texture = SubResource("GradientTexture2D_i3pqv")
+
+[node name="Area3D3" type="StaticBody3D" parent="." unique_id=674731927]
+transform = Transform3D(0.3404199, 0, 0, 0, 1, 0, 0, 0, 1, 15.177327, -0.21980166, 0)
+physics_material_override = SubResource("PhysicsMaterial_oyhfb")
+script = ExtResource("1_noarx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D3" unique_id=1467936426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_i5arm")
+
+[node name="Sprite3D" type="Sprite3D" parent="Area3D3" unique_id=1969091521]
 transform = Transform3D(0.99999267, 0.0038356201, 8.0776175e-05, 0, 0.021054814, -0.99977833, -0.0038364707, 0.999771, 0.021054659, 0.08680157, -0.5181937, 0.3333904)
 texture = SubResource("GradientTexture2D_i3pqv")
 
@@ -339,8 +367,11 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.4
 shape = SubResource("BoxShape3D_r3fl7")
 
 [node name="cantoLateralDireito" type="CollisionShape3D" parent="StaticBody3D" unique_id=304689290]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5874033, -0.50357985, 0.093075275)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5874033, -1.6647089, 0.093075275)
 shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="CaixaVerde1" parent="." unique_id=364561078 instance=ExtResource("6_green")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, -0.21980166, -0.45)
 
 [node name="view" type="Node3D" parent="." unique_id=1612198352]
 script = ExtResource("5_jka67")

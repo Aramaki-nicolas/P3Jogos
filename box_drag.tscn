@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://db080ssbvbfb8"]
+
+[ext_resource type="Script" path="res://box_drag.gd" id="1_vtoaw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oyhfb"]
+rough = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyhfb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+albedo_color = Color(0.09592403, 0.92156863, 0.022953833, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g2tbl"]
+
+[node name="CaixaVerde1" type="RigidBody3D" unique_id=1833873016]
+collision_layer = 6
+collision_mask = 3
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_oyhfb")
+gravity_scale = 8.59
+lock_rotation = true
+script = ExtResource("1_vtoaw")
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1793777591]
+shape = SubResource("BoxShape3D_oyhfb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=180579836]
+material_override = SubResource("StandardMaterial3D_i5arm")
+mesh = SubResource("BoxMesh_g2tbl")
+
+[node name="Prompt" type="Label3D" parent="."]
+visible = false
+position = Vector3(0, 0.72, 0)
+billboard = 1
+no_depth_test = true
+pixel_size = 0.0025
+font_size = 36
+outline_size = 10
+text = "[E] Pegar"

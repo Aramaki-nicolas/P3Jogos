@@ -1,4 +1,6 @@
 extends CharacterBody3D
+const BoxType = preload("res://box_drag.gd")
+var carried_box: BoxType
 @onready var camera = $Camera3D 
 @onready var sprite: AnimatedSprite3D = $Sprite
 @onready var colisao: CollisionShape3D = $Colisao
@@ -50,7 +52,9 @@ func _physics_process(delta):
 	# more than 2 directions
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	var speed =5
-	if can_dash:
+	if carried_box and Input.is_action_pressed("dash"):
+		speed = 0
+	if can_dash and not carried_box and (View.top_view or not Input.is_action_just_pressed("interact")):
 		_dash_logic(input_dir)
 
 	var dashing := dash_remaining > 0.0
@@ -73,7 +77,7 @@ func _physics_process(delta):
 					coyote_remaining = 0.0
 			else:
 				velocity += View.gravity_step()
-		else:
+		else:	
 			velocity += View.gravity_step()
 			velocity.z = input_dir.y * speed
 
@@ -122,6 +126,12 @@ func _physics_process(delta):
 			dash_remaining = 0.0
 	
 	move_and_slide()
+	if carried_box:
+		carried_box.carry(self, input_dir, delta)
+		if not carried_box.held:
+			carried_box = null
+	elif not View.top_view and not dashing:
+		_check_pickup()
 	var supported := _has_jump_support()
 	if View.top_view:
 		if supported:
@@ -137,6 +147,22 @@ func _physics_process(delta):
 		if supported and not can_dash:
 			can_dash = true
 	jumping = View.top_view and not supported
+
+
+func _check_pickup() -> void:
+	var nearest: BoxType
+	var distance := BoxType.PICKUP_RANGE
+	for box: BoxType in get_tree().get_nodes_in_group("carry_boxes"):
+		box.prompt.visible = false
+		var gap := global_position.distance_to(box.global_position)
+		if not box.flying and gap < distance:
+			nearest = box
+			distance = gap
+	if nearest:
+		nearest.prompt.visible = true
+		if Input.is_action_just_pressed("interact"):
+			carried_box = nearest
+			carried_box.pickup(self, face_right)
 
 
 func _has_jump_support() -> bool:
@@ -193,6 +219,10 @@ func _apply_camera_pose(pose: Transform3D) -> void:
 
 
 func toggle_camera() -> void:
+	if carried_box:
+		return
+	for box: BoxType in get_tree().get_nodes_in_group("carry_boxes"):
+		box.prompt.visible = false
 	coyote_remaining = 0.0
 	dash_remaining = 0.0
 	if not View.top_view:
