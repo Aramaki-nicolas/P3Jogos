@@ -87,7 +87,6 @@ sprite_frames = SubResource("SpriteFrames_sweqy")
 animation = &"run_up"
 
 [node name="Colisao" type="CollisionShape3D" parent="." unique_id=2045680914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.037475586, 0)
 shape = SubResource("CapsuleShape3D_noarx")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=786466780]
