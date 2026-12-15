@@ -10,7 +10,7 @@ var normal_cam_transform : Transform3D
 var top_cam_transform : Transform3D
 var gravity : float = 2.0
 var gravity_top : float = 2.0
-const JUMP_VELOCITY := -50.0
+const JUMP_VELOCITY := -30.0
 var jumping: bool = false
 func _ready() -> void:
 	print("Filhos: ", get_children())
@@ -61,7 +61,7 @@ func _physics_process(delta):
 	
 	if face_up:
 		new_suffix = "_up"
-	print(face_right)
+	#print(face_right)
 	if not View.top_view:
 		velocity.z = input_dir.y * speed
 		jumping= false
@@ -88,10 +88,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func toggle_camera() -> void:
 	View.top_view = not View.top_view
-
+	print("Toggle camera: ", View.top_view)
 	if View.top_view:
+		set_collision_mask_value(2, true)
 		sprite.rotation_degrees.y = 0.0
 	else:
+		set_collision_mask_value(2, false)
 		sprite.flip_h = false
 		sprite.rotation_degrees.y = 180.0 if face_right else 0.0
 	up_direction = Vector3(0, 0, -1) if View.top_view else Vector3.UP
