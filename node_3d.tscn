@@ -289,6 +289,9 @@ albedo_color = Color(0.921875, 0, 0.040916063, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
 size = Vector3(13.092285, 1, 1.0209961)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_top_floor"]
+size = Vector3(3.552, 1, 1.0209961)
+
 [node name="Node3D" type="Node3D" unique_id=137277544]
 
 [node name="Area3D" type="StaticBody3D" parent="." unique_id=714162648]
@@ -356,7 +359,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3806984, -0.24463439, -2.33
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1301025100]
 
 [node name="cantoInferior" type="CollisionShape3D" parent="StaticBody3D" unique_id=356578243]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7988403, 0.26623178, 5.8539953)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7988403, -0.21980166, 5.8539953)
 shape = SubResource("BoxShape3D_r3fl7")
 
 [node name="cantoSuperior" type="CollisionShape3D" parent="StaticBody3D" unique_id=773823857]
@@ -371,6 +374,18 @@ shape = SubResource("BoxShape3D_r3fl7")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5874033, -1.6647089, 0.093075275)
 shape = SubResource("BoxShape3D_r3fl7")
 
+[node name="TopViewFloors" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Floor2" type="CollisionShape3D" parent="TopViewFloors"]
+position = Vector3(6.660286, -0.21980166, 5.8539953)
+shape = SubResource("BoxShape3D_top_floor")
+
+[node name="Floor3" type="CollisionShape3D" parent="TopViewFloors"]
+position = Vector3(15.177327, -0.21980166, 5.8539953)
+shape = SubResource("BoxShape3D_top_floor")
+
 [node name="CaixaVerde1" parent="." unique_id=364561078 instance=ExtResource("6_green")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, -0.21980166, -0.45)
 
@@ -380,9 +395,10 @@ script = ExtResource("5_jka67")
 [node name="player" parent="." unique_id=1887072250 instance=ExtResource("1_a202f")]
 
 [node name="DeathZone" parent="." unique_id=1839632428 instance=ExtResource("7_wc5p8")]
-transform = Transform3D(18.017199, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.6890917)
+transform = Transform3D(85.3238, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.6890917)
 
 [node name="DeathZone2" parent="." unique_id=1399216890 instance=ExtResource("7_wc5p8")]
-transform = Transform3D(-9.889922, 0, 0, 0, 1, 0, 0, 0, 20.028074, 11.004522, -3.7006702, 0.26267362)
+transform = Transform3D(-64.27281, 0, 0, 0, 1, 0, 0, 0, 58.16396, -2.7499485, -4.4291964, 0.26267362)
+visible = false
 
 [editable path="CaixaVermelha1"]

@@ -228,6 +228,7 @@ func toggle_camera() -> void:
 	if not View.top_view:
 		velocity.z = 0.0
 	View.top_view = not View.top_view
+	set_collision_mask_value(4, View.top_view)
 	print("Toggle camera: ", View.top_view)
 	if View.top_view:
 		camera_floor_z = global_position.z
@@ -240,6 +241,8 @@ func toggle_camera() -> void:
 	up_direction = Vector3(0, 0, -1) if View.top_view else Vector3.UP
 	var cam_target : Transform3D = top_cam_transform if View.top_view else normal_cam_transform
 	var sprite_tilt : float = -90.0 if View.top_view else 0.0
+	# A colisão acompanha a gravidade imediatamente, mesmo durante a animação.
+	colisao.rotation_degrees.x = sprite_tilt
 	
 	if camera_transition:
 		camera_transition.kill()
@@ -250,7 +253,6 @@ func toggle_camera() -> void:
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(_apply_camera_pose, camera.transform, cam_target, 0.5)
 	tween.tween_property(sprite, "rotation_degrees:x", sprite_tilt, 0.5)
-	tween.tween_property(colisao, "rotation_degrees:x", sprite_tilt, 0.5)
 
 func _on_collision_shape_3d_child_entered_tree(node: Node) -> void:
 	node.jumping=false
