@@ -1,5 +1,5 @@
 ﻿class_name CarryBox
-extends RigidBody3D
+extends "res://resettable_box.gd"
 
 const GRAVITY := 28.0
 const CHARGE_TIME := 0.85
@@ -36,6 +36,17 @@ func _ready() -> void:
 		dot.visible = false
 		add_child(dot)
 		dots.append(dot)
+
+
+func reset_to_start() -> void:
+	if is_instance_valid(carrier) and not paused:
+		remove_collision_exception_with(carrier)
+	carrier = null
+	flying = false
+	paused = false
+	flight = Vector3.ZERO
+	flight_height = 0.0
+	super.reset_to_start()
 
 
 func pickup(player: CharacterBody3D, right: bool) -> void:

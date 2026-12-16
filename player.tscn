@@ -99,7 +99,7 @@ animations = [{
 radius = 0.18896484
 height = 0.9362793
 
-[node name="player" type="CharacterBody3D" unique_id=1887072250]
+[node name="player" type="CharacterBody3D" unique_id=1887072250 groups=["player"]]
 collision_mask = 5
 script = ExtResource("1_onrkg")
 

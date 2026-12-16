@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dm2blmr3xtjmq" path="res://box.tscn" id="4_jka67"]
 [ext_resource type="Script" uid="uid://cdjtywjihjokr" path="res://view.gd" id="5_jka67"]
 [ext_resource type="PackedScene" uid="uid://db080ssbvbfb8" path="res://box_drag.tscn" id="6_green"]
+[ext_resource type="PackedScene" path="res://death_zone.tscn" id="7_wc5p8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oyhfb"]
 rough = true
@@ -377,5 +378,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, -0.21980166, -0.45)
 script = ExtResource("5_jka67")
 
 [node name="player" parent="." unique_id=1887072250 instance=ExtResource("1_a202f")]
+
+[node name="DeathZone" parent="." unique_id=1839632428 instance=ExtResource("7_wc5p8")]
+transform = Transform3D(18.017199, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.6890917)
+
+[node name="DeathZone2" parent="." unique_id=1399216890 instance=ExtResource("7_wc5p8")]
+transform = Transform3D(-9.889922, 0, 0, 0, 1, 0, 0, 0, 20.028074, 11.004522, -3.7006702, 0.26267362)
 
 [editable path="CaixaVermelha1"]
