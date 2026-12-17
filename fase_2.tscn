@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://d2ohm8vrencdn" path="res://death_zone.tscn" id="7_se2tv"]
 [ext_resource type="PackedScene" uid="uid://bg7xxuopp0gwq" path="res://world_environment.res" id="8_cjr2x"]
 [ext_resource type="PackedScene" uid="uid://cqv23w5jm3myj" path="res://directional_light_3d.res" id="9_bsee3"]
-[ext_resource type="Shader" uid="uid://kgjsu8n7pyom" path="res://src/shader/util/main.gdshader" id="13_odyx2"]
+[ext_resource type="Shader" uid="uid://kgjsu8n7pyom" path="res://src/shader/main.gdshader" id="13_odyx2"]
 [ext_resource type="Texture2D" uid="uid://ccpyryyg8n1ev" path="res://src/texture/basic/clouds_05.tres" id="14_8e7y0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oqp75"]

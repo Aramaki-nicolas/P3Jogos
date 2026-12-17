@@ -3,6 +3,7 @@ const BoxType = preload("res://box_drag.gd")
 var carried_box: BoxType
 @onready var camera = $Camera3D 
 @onready var sprite: AnimatedSprite3D = $Sprite
+@onready var spriteRastro: AnimatedSprite3D = $Rastro
 @onready var colisao: CollisionShape3D = $Colisao
 var flip_speed : float = 15.0
 var face_right : bool = true
@@ -13,7 +14,7 @@ var top_cam_transform : Transform3D
 var camera_floor_z := 0.0
 var camera_pose: Transform3D
 var camera_transition: Tween
-const JUMP_VELOCITY := -20.0
+const JUMP_VELOCITY := -15.0
 @export_range(0.0, 0.3, 0.01) var coyote_time := 0.10
 var coyote_remaining := 0.0
 var jumping: bool = false
@@ -24,8 +25,18 @@ const SUN_NIGHT_X: float =-60  # seu valor de noite
 const DAY_NIGHT_TIME: float = 1.5
 var has_key: bool = false
 var sun_tween: Tween
+var saveX2D : float=INF
+var saveY2D: float=INF
+var saveZ2D : float=INF
+var saveX3D : float=INF
+var saveY3D: float=INF
+var saveZ3D : float=INF
+var firstTopview : bool = false
+signal keys_changed(count: int)
 
-
+var keys_collected: int = 0
+var key_nodes: Array[Node3D] = []
+var camera_transitioning: bool = false
 
 const DASH_SPEED := 15.0
 const DIAGONAL_DASHES := {
@@ -42,6 +53,8 @@ var can_dash := true
 var trail_timer := 0.0
 
 func _ready() -> void:
+	spriteRastro.top_level = true
+	spriteRastro.visible = false
 	const HUD_PATH := "res://direction_hud.gd"
 	if ResourceLoader.exists(HUD_PATH):
 		$HUD/Directions.set_script(load(HUD_PATH))
@@ -219,7 +232,30 @@ func gerar_rastro() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_camera"):
 		#face_right=false
+		var was_top: bool = View.top_view
+		var old_xform: Transform3D = sprite.global_transform
+		var old_flip: bool = sprite.flip_h
 		toggle_camera()
+		if View.top_view != was_top:
+			if firstTopview ==false:
+				firstTopview= true
+			_leave_ghost(old_xform, old_flip)
+		if not View.top_view:
+			saveX3D=position.x
+			saveY3D=position.y
+			saveZ3D=position.z
+			if saveX2D!=INF:
+				position.x=saveX2D
+				position.y=saveY2D
+				position.z=saveZ2D
+		else:
+			saveX2D=position.x
+			saveY2D=position.y
+			saveZ2D=position.z
+			if saveX3D!=INF:
+				position.x=saveX3D
+				position.y=saveY3D
+				position.z=saveZ3D
 	if event.is_action_pressed("restart"):
 		restart_level()
 
@@ -233,6 +269,10 @@ func _apply_camera_pose(pose: Transform3D) -> void:
 
 
 func toggle_camera() -> void:
+	
+	if camera_transitioning:
+		return
+	camera_transitioning = true
 	if carried_box:
 		return
 	for box: BoxType in get_tree().get_nodes_in_group("carry_boxes"):
@@ -267,6 +307,10 @@ func toggle_camera() -> void:
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(_apply_camera_pose, camera.transform, cam_target, 0.5)
 	tween.tween_property(sprite, "rotation_degrees:x", sprite_tilt, 0.5)
+	tween.finished.connect(func():
+		if camera_transition == tween:
+			camera_transitioning = false
+	)
 	for k: Node in get_tree().get_nodes_in_group("keys"):
 		k._apply_view(true)
 	set_night(not View.top_view)
@@ -287,3 +331,27 @@ func set_night(night: bool) -> void:
 func restart_level() -> void:
 	View.top_view = false   # volta ao estado inicial (visão normal)
 	get_tree().reload_current_scene()
+
+func set_opacity(alpha: float) -> void:
+	spriteRastro.modulate.a = clamp(alpha, 0.0, 0.4) 
+func _leave_ghost(xform: Transform3D, flip: bool) -> void:
+	spriteRastro.sprite_frames = sprite.sprite_frames
+	spriteRastro.animation = sprite.animation
+	spriteRastro.frame = sprite.frame
+	spriteRastro.stop()
+	spriteRastro.flip_h = flip
+	spriteRastro.global_transform = xform
+	spriteRastro.visible = true
+	set_opacity(0.4)
+func add_key() -> void:
+	keys_collected += 1
+	has_key = keys_collected > 0
+	keys_changed.emit(keys_collected)
+
+func use_key() -> bool:
+	if keys_collected <= 0:
+		return false
+	keys_collected -= 1
+	has_key = keys_collected > 0
+	keys_changed.emit(keys_collected)
+	return true

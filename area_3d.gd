@@ -1,15 +1,23 @@
 extends Area3D
 
+@export_file("*.tscn") var next_level: String = "fase_2.tscn"
+@export var consume_key: bool = true
 
-# Called when the node enters the scene tree for the first time.
+var changing: bool = false
+
 func _ready() -> void:
-	pass # Replace with function body.
+	body_entered.connect(_on_body_entered)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_area_entered(area: Area3D) -> void:
-	pass # Replace with function body.
+func _on_body_entered(body: Node3D) -> void:
+	if changing or not body.is_in_group("player"):
+		return
+	if not body.has_key:
+		return
+	if next_level == "":
+		push_error("Defina next_level na porta!")
+		return
+	changing = true
+	if consume_key:
+		body.use_key()
+	View.top_view = false
+	get_tree().change_scene_to_file.call_deferred(next_level)
