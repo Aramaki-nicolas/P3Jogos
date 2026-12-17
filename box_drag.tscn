@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://db080ssbvbfb8"]
+
+[ext_resource type="Script" uid="uid://d2n2myk73yau4" path="res://box_drag.gd" id="1_vtoaw"]
+[ext_resource type="PackedScene" uid="uid://5ai5o8i265v2" path="res://closed_boxVerde.res" id="2_bpat0"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oyhfb"]
+rough = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyhfb"]
+
+[node name="CaixaVerde1" type="RigidBody3D" unique_id=1833873016]
+collision_layer = 6
+collision_mask = 3
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_oyhfb")
+gravity_scale = 8.59
+lock_rotation = true
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_vtoaw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1793777591]
+shape = SubResource("BoxShape3D_oyhfb")
+
+[node name="Prompt" type="Label3D" parent="." unique_id=81834873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.0025
+billboard = 1
+no_depth_test = true
+text = "[E] Pegar"
+font_size = 36
+outline_size = 10
+
+[node name="ClosedBox" parent="." unique_id=1675208571 instance=ExtResource("2_bpat0")]
+transform = Transform3D(1.7921658e-06, -18, -1.3589622e-06, -41, -7.86805e-07, 1.752364e-06, -7.9829915e-06, 2.7179242e-06, -9, 0.13377368, -0.04160641, -0.069671646)

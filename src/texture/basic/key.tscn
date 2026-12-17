@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://jtxpg3wkt0rv"]
+
+[ext_resource type="Script" uid="uid://b7c4tjx2u5wkj" path="res://area_3dChave.gd" id="1_1nc8c"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vhaoo"]
+load_path = "res://.godot/imported/key_small1.png-8bc9774f33aa1fede6dfb618d389560a.s3tc.ctex"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ttyf"]
+
+[node name="key" type="Node3D" unique_id=1039396910]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=738659038]
+script = ExtResource("1_1nc8c")
+
+[node name="Sprite3D" type="Sprite3D" parent="Area3D" unique_id=966382908]
+pixel_size = 0.1
+texture_filter = 0
+texture = SubResource("CompressedTexture2D_vhaoo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=9826742]
+shape = SubResource("BoxShape3D_1ttyf")

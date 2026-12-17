@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d2ohm8vrencdn"]
+
+[ext_resource type="Script" uid="uid://dsefqtob5ri8j" path="res://death_zone.gd" id="1_zone"]
+[ext_resource type="PackedScene" uid="uid://b10ne4vjct1r" path="res://mesh_instance_3d.res" id="2_2aghb"]
+
+[sub_resource type="BoxShape3D" id="Shape_zone"]
+
+[node name="DeathZone" type="Area3D" unique_id=2096044989]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_zone")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=555598069]
+shape = SubResource("Shape_zone")
+
+[node name="MeshInstance3D" parent="." unique_id=175292652 instance=ExtResource("2_2aghb")]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=760164159]
