@@ -53,6 +53,8 @@ var can_dash := true
 var trail_timer := 0.0
 
 func _ready() -> void:
+	View.top_view = false
+	camera_transitioning = false
 	spriteRastro.top_level = true
 	spriteRastro.visible = false
 	const HUD_PATH := "res://direction_hud.gd"
@@ -231,34 +233,26 @@ func gerar_rastro() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_camera"):
-		#face_right=false
-		var was_top: bool = View.top_view
 		var old_xform: Transform3D = sprite.global_transform
 		var old_flip: bool = sprite.flip_h
-		toggle_camera()
-		if View.top_view != was_top:
-			if firstTopview ==false:
-				firstTopview= true
-			_leave_ghost(old_xform, old_flip)
+		if not toggle_camera():
+			return
+		firstTopview = true
+		_leave_ghost(old_xform, old_flip)
 		if not View.top_view:
-			saveX3D=position.x
-			saveY3D=position.y
-			saveZ3D=position.z
-			if saveX2D!=INF:
-				position.x=saveX2D
-				position.y=saveY2D
-				position.z=saveZ2D
+			saveX3D = position.x
+			saveY3D = position.y
+			saveZ3D = position.z
+			if saveX2D != INF:
+				position = Vector3(saveX2D, saveY2D, saveZ2D)
 		else:
-			saveX2D=position.x
-			saveY2D=position.y
-			saveZ2D=position.z
-			if saveX3D!=INF:
-				position.x=saveX3D
-				position.y=saveY3D
-				position.z=saveZ3D
+			saveX2D = position.x
+			saveY2D = position.y
+			saveZ2D = position.z
+			if saveX3D != INF:
+				position = Vector3(saveX3D, saveY3D, saveZ3D)
 	if event.is_action_pressed("restart"):
 		restart_level()
-
 
 
 func _apply_camera_pose(pose: Transform3D) -> void:
@@ -268,13 +262,11 @@ func _apply_camera_pose(pose: Transform3D) -> void:
 		camera.global_position.z = camera_floor_z + pose.origin.z
 
 
-func toggle_camera() -> void:
+func toggle_camera() -> bool:
 	
-	if camera_transitioning:
-		return
+	if camera_transitioning or carried_box:
+		return false
 	camera_transitioning = true
-	if carried_box:
-		return
 	for box: BoxType in get_tree().get_nodes_in_group("carry_boxes"):
 		box.prompt.visible = false
 	coyote_remaining = 0.0
@@ -311,9 +303,9 @@ func toggle_camera() -> void:
 		if camera_transition == tween:
 			camera_transitioning = false
 	)
-	for k: Node in get_tree().get_nodes_in_group("keys"):
-		k._apply_view(true)
+	
 	set_night(not View.top_view)
+	return true
 func _on_collision_shape_3d_child_entered_tree(node: Node) -> void:
 	node.jumping=false
 

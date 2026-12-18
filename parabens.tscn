@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b8vhy5a6ng7tw"]
+
+[ext_resource type="Texture2D" uid="uid://oqpfv01qy41g" path="res://obg.png" id="1_h2hlf"]
+[ext_resource type="Script" uid="uid://dc6oad0kmtcj8" path="res://parabens.gd" id="1_jothl"]
+[ext_resource type="Script" uid="uid://blla0hg6pg4m7" path="res://control.gd" id="2_77ora"]
+
+[node name="Parabens" type="Node2D" unique_id=893765738]
+script = ExtResource("1_jothl")
+
+[node name="Control" type="Control" parent="." unique_id=1833781179]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_77ora")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=437532467]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 12.0
+offset_right = 1113.0
+offset_bottom = 598.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.66859365, 0.7745543, 1, 1)
+
+[node name="TextureButton" type="TextureButton" parent="Control/ColorRect" unique_id=1421410600]
+layout_mode = 0
+offset_left = 301.0
+offset_top = 86.0
+offset_right = 801.0
+offset_bottom = 486.0
+texture_normal = ExtResource("1_h2hlf")
+
+[connection signal="pressed" from="Control/ColorRect/TextureButton" to="Control" method="_on_texture_button_pressed"]

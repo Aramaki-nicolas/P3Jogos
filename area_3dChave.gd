@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if View.top_view:
 		for body: Node3D in get_overlapping_bodies():
-			if body.is_in_group("player")and not body.camera_transitioning:
+			if body.is_in_group("player") and not body.get("camera_transitioning"):
 				_pickup(body)
 				return
 

@@ -10,8 +10,6 @@ load_path = "res://.godot/imported/key_small1.png-8bc9774f33aa1fede6dfb618d38956
 [node name="key" type="Node3D" unique_id=1039396910]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=738659038]
-collision_layer = 2
-collision_mask = 2
 script = ExtResource("1_1nc8c")
 
 [node name="Sprite3D" type="Sprite3D" parent="Area3D" unique_id=966382908]
@@ -21,15 +19,4 @@ render_priority = 10
 texture = SubResource("CompressedTexture2D_vhaoo")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=9826742]
-shape = SubResource("BoxShape3D_1ttyf")
-
-[node name="Area3D2" type="Area3D" parent="." unique_id=1950038111]
-script = ExtResource("1_1nc8c")
-
-[node name="Sprite3D" type="Sprite3D" parent="Area3D2" unique_id=1689035220]
-pixel_size = 0.1
-texture_filter = 0
-texture = SubResource("CompressedTexture2D_vhaoo")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=1069413962]
 shape = SubResource("BoxShape3D_1ttyf")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b3jl53nak2i28"]
+
+[ext_resource type="Script" uid="uid://kc5wsrab65du" path="res://porta.gd" id="1_2o1b8"]
+[ext_resource type="Texture2D" uid="uid://ka23x33j4bpk" path="res://src/texture/Door 1.png" id="2_p1yme"]
+[ext_resource type="Script" uid="uid://br6uo1eieg48e" path="res://area_3d.gd" id="3_ylpfo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_50cdl"]
+size = Vector3(0.5361328, 1, 0.16741943)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y5njw"]
+size = Vector3(1, 1, 0.40292358)
+
+[node name="Door" type="Node3D" unique_id=1110393125]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=816933184]
+script = ExtResource("1_2o1b8")
+
+[node name="PortaSprite3D" type="Sprite3D" parent="StaticBody3D" unique_id=1092442921]
+render_priority = 10
+texture = ExtResource("2_p1yme")
+
+[node name="PortaCollision3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=470996739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010253906, 0, 0.019683838)
+shape = SubResource("BoxShape3D_50cdl")
+
+[node name="Area3D" type="Area3D" parent="StaticBody3D" unique_id=390411977]
+script = ExtResource("3_ylpfo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/Area3D" unique_id=1520745127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.023666382)
+shape = SubResource("BoxShape3D_y5njw")

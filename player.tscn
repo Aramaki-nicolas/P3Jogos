@@ -152,8 +152,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06434107, 0)
 top_level = true
 sprite_frames = SubResource("SpriteFrames_ivps1")
 script = ExtResource("4_hqtel")
-
-[node name="Passos" type="AudioStreamPlayer3D" parent="." unique_id=1535509951]
-
-[node name="TimerPassos" type="Timer" parent="." unique_id=1283020259]
-wait_time = 0.11800000000000001
